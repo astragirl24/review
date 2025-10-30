@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<!-- File: index.html -->
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Web UI Exam – Full Sample (A–E Grid, XML/RSS/API/Form)</title>
+  <style>
+    /* Layout A–E using CSS Grid */
+    :root { --gap: 12px; --radius: 12px; --shadow: 0 6px 24px rgba(0,0,0,.08); }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji"; background: #f7f7fb; color: #222; }
+
+    .container { display: grid; min-height: 100vh; grid-template-rows: auto 1fr auto; grid-template-columns: 260px 1fr 260px; grid-template-areas:
+      "A A A" "B C D" "E E E"; gap: var(--gap); padding: var(--gap); }
+
+    header { grid-area: A; background: #fff; border-radius: var(--radius); box-shadow: var(--shadow); padding: 8px 12px; position: sticky; top: 0; z-index: 3; }
+    aside.left { grid-area: B; background: #fff; border-radius: var(--radius); box-shadow: var(--shadow); padding: 12px; }
+    main { grid-area: C; background: #fff; border-radius: var(--radius); box-shadow: var(--shadow); padding: 16px; overflow: auto; }
+    aside.right { grid-area: D; background: #fff; border-radius: var(--radius); box-shadow: var(--shadow); padding: 12px; }
+    footer { grid-area: E; background: #fff; border-radius: var(--radius); box-shadow: var(--shadow); padding: 10px 12px; display: flex; align-items: center; justify-content: space-between; }
+
+    /* Header nav */
+    .brand { font-weight: 700; letter-spacing: .3px; }
+    nav { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+    .btn { appearance: none; border: 1px solid #ddd; background: #fafafa; padding: 6px 10px; border-radius: 10px; cursor: pointer; transition: all .15s ease; font-size: 14px; }
+    .btn:hover { background: #fff; box-shadow: 0 3px 14px rgba(0,0,0,.06); transform: translateY(-1px); }
+    .btn.active { background: #111; color: #fff; border-color: #111; }
+
+    /* Tables */
+    table { width: 100%; border-collapse: collapse; border-radius: 10px; overflow: hidden; }
+    thead tr { background: #111; color: #fff; }
+    th, td { padding: 10px 12px; border-bottom: 1px solid #eee; text-align: left; font-size: 14px; vertical-align: top; }
+    tbody tr:hover { background: #f6f8ff; }
+
+    /* Customers age color rule */
+    .age-18-35 { background: yellow; } /* yellowish */
+    .age-other { background: #ffd9b3; } /* orange-ish */
+
+    /* Utility */
+    .muted { color: #6b7280; }
+    .stack { display: grid; gap: 10px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+    .card { background: #fff; border: 1px solid #eee; border-radius: 12px; box-shadow: var(--shadow); padding: 12px; }
+    code, pre { background: #f3f4f6; border-radius: 6px; padding: 2px 6px; }
+    .avatar { width: 84px; height: 84px; border-radius: 50%; object-fit: cover; border: 2px solid #eee; }
+
+    /* Responsive */
+    @media (max-width: 1100px) {
+      .container { grid-template-columns: 1fr; grid-template-areas: "A" "C" "B" "D" "E"; }
+      header { position: relative; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- A: Header/Nav -->
+    <header>
+      <div class="brand">Kiwi Co. – Web UI Exam Menu</div>
+      <nav id="menu">
+        <button class="btn" data-page="about">About me</button>
+        <button class="btn" data-page="books">Books (XML)</button>
+        <button class="btn" data-page="customers">Customers (Form & JS)</button>
+        <button class="btn" data-page="style">Style</button>
+        <button class="btn" data-page="weather">Weather API</button>
+        <button class="btn" data-page="rss">RSS</button>
+        <button class="btn" data-page="stocks">Stocks (AJAX)</button>
+      </nav>
+    </header>
+
+    <!-- B: Left aside (free space) -->
+    <aside class="left">
+      <div class="stack">
+        <h3>Hướng dẫn</h3>
+        <ol class="muted" style="margin:0 0 8px 18px">
+          <li>Chọn mục ở thanh Menu.</li>
+          <li>Nội dung hiển thị tại vùng C (giữa).</li>
+          <li>Vùng D có Marquee theo Q9.</li>
+        </ol>
+        <div class="card">
+          <div style="font-weight:600; margin-bottom:6px">Tóm tắt yêu cầu</div>
+          <ul class="muted" style="margin:0 0 0 18px">
+            <li>XML → Bảng sách.</li>
+            <li>Form khách hàng + màu theo tuổi.</li>
+            <li>API Weather / RSS / Stocks.</li>
+          </ul>
+        </div>
+      </div>
+    </aside>
+
+    <!-- C: Main dynamic content -->
+    <main id="content" aria-live="polite"></main>
+
+    <!-- D: Right aside with Marquee (Q9) -->
+    <aside class="right">
+      <h3>Tuyên bố (Q9)</h3>
+      <marquee direction="down" scrollamount="3" style="height: 420px; border:1px dashed #ddd; border-radius:8px; padding:8px">
+        I declare that all of these solutions are my own and not copied from anyone in this class.
+      </marquee>
+    </aside>
+
+    <!-- E: Footer (Q10) -->
+    <footer>
+      <div id="designedBy">Designed by <strong id="studentName"></strong>, today is <span id="now"></span></div>
+      <div class="muted">A–E Layout • Single‑file Demo</div>
+    </footer>
+  </div>
+
+  <script>
+    // ====== Basic config (update with your information) ======
+    const STUDENT = {
+      id: "113",
+      name: "Tran Thanh Cong", // <-- thay tên bạn
+      className: "BW114",
+      avatar: "https://i.pravatar.cc/150?img=12"
+    };
+
+    // ====== Utilities ======
+    const qs = (sel, el=document) => el.querySelector(sel);
+    const ce = (tag, props={}) => Object.assign(document.createElement(tag), props);
+
+    function setActive(page){
+      document.querySelectorAll('#menu .btn').forEach(b=>b.classList.toggle('active', b.dataset.page===page));
+    }
+
+    function notify(msg, type='info'){ // why: minimal user feedback
+      const n = ce('div', {textContent: msg});
+      n.style.cssText = `position:fixed; right:12px; bottom:12px; background:${type==='error'?'#fee2e2':'#e0f2fe'}; color:#111; padding:8px 10px; border-radius:10px; box-shadow: ${getComputedStyle(qs('header')).boxShadow}`;
+      document.body.appendChild(n); setTimeout(()=>n.remove(), 2400);
+    }
+
+    async function fetchWithFallback(url){
+      // why: many public APIs require a CORS proxy in exam/local file context
+      const proxy = (u) => `https://api.allorigins.win/raw?url=${encodeURIComponent(u)}`;
+      try {
+        const r = await fetch(url);
+        if(!r.ok) throw new Error(r.status+":"+r.statusText);
+        return r;
+      } catch(err){
+        return fetch(proxy(url));
+      }
+    }
+
+    function renderTable(cols, rows){
+      const table = ce('table');
+      const thead = ce('thead'); const tr = ce('tr');
+      cols.forEach(c=>tr.appendChild(ce('th',{textContent:c})));
+      thead.appendChild(tr); table.appendChild(thead);
+      const tbody = ce('tbody');
+      rows.forEach(r=>{
+        const row = ce('tr');
+        r.forEach(cell=>row.appendChild(ce('td',{innerHTML: cell})));
+        tbody.appendChild(row);
+      });
+      table.appendChild(tbody);
+      return table;
+    }
+
+    // ====== Renderers (Part A / B) ======
+    function renderAbout(){
+      setActive('about');
+      const root = qs('#content');
+      root.innerHTML = '';
+      const card = ce('div', {className:'card'});
+      const header = ce('div');
+      header.innerHTML = `<div class="grid-2" style="align-items:center">
+        <div>
+          <div style="font-size:20px; font-weight:700;">${STUDENT.name}</div>
+          <div class="muted">Student ID: ${STUDENT.id} • Class: ${STUDENT.className}</div>
+        </div>
+        <div style="text-align:right"><img class="avatar" src="${STUDENT.avatar}" alt="Avatar"/></div>
+      </div>`;
+      const body = ce('div', {className:'stack'});
+      body.innerHTML = `
+        <div><strong>About me</strong> – thông tin sinh viên hiển thị mặc định khi mở website (Q2).</div>
+        <ul class="muted" style="margin-left:18px">
+          <li>Chọn mục khác từ Menu để xem nội dung ở Part C.</li>
+          <li>Tất cả tính năng được viết thuần HTML/CSS/JS.</li>
+        </ul>`;
+      card.append(header, body);
+      root.append(card);
+    }
+
+    async function renderBooks(){
+      setActive('books');
+      const root = qs('#content');
+      root.innerHTML = '<div class="muted">Đang tải books.xml…</div>';
+      const url = 'https://tranduythanh.com/datasets/books.xml';
+      try {
+        const res = await fetchWithFallback(url);
+        const xmlText = await res.text();
+        const doc = new DOMParser().parseFromString(xmlText, 'text/xml');
+        const books = Array.from(doc.querySelectorAll('book'));
+        if(!books.length) throw new Error('Không tìm thấy thẻ <book>');
+        const rows = books.map(b=>{
+          const id = b.getAttribute('id') || (b.querySelector('id')?.textContent ?? '');
+          const title = b.querySelector('title')?.textContent ?? '';
+          const author = b.querySelector('author')?.textContent ?? '';
+          const price = b.querySelector('price')?.textContent ?? '';
+          const year = (b.querySelector('publish_date')?.textContent ?? '').slice(0,4);
+          return [id, title, author, price, year];
+        });
+        root.innerHTML = '<h2>Books (from XML)</h2>';
+        root.append(renderTable(['ID','Title','Author','Price','Year'], rows));
+      } catch (e){
+        root.innerHTML = `<div class="card" style="border-color:#fecaca;background:#fff1f2">Lỗi tải books.xml: ${e.message}</div>`;
+      }
+    }
+
+    function renderCustomers(){
+      setActive('customers');
+      const root = qs('#content');
+      root.innerHTML = '';
+
+      const form = ce('form', {className:'card'});
+      form.innerHTML = `
+        <h2>Customers</h2>
+        <div class="grid-3">
+          <label>ID<input required name="id" class="inp" /></label>
+          <label>Name<input required name="name" /></label>
+          <label>Phone<input required name="phone" pattern="^[0-9+\-()\s]{6,}$" title="Số điện thoại" /></label>
+          <label>Email<input required name="email" type="email" /></label>
+          <label>Age<input required name="age" type="number" min="1" max="120" /></label>
+        </div>
+        <div style="margin-top:10px; display:flex; gap:8px">
+          <button class="btn" type="submit">Add</button>
+          <button class="btn" type="button" id="resetList">Reset List</button>
+        </div>
+        <div class="muted" style="margin-top:6px">* Tuổi 18–35: nền <strong>vàng</strong>; ngoài khoảng: nền <strong>cam</strong>. Có xác nhận khi xoá (Q4).</div>
+      `;
+
+      const tableWrap = ce('div', {className:'card'});
+      const tbody = ce('tbody');
+      tableWrap.append(renderTable(['ID','Name','Phone','Email','Age',''], []));
+      tableWrap.querySelector('tbody').replaceWith(tbody);
+
+      const stateKey = 'customers.list.v1';
+      let list = [];
+
+      function save(){ localStorage.setItem(stateKey, JSON.stringify(list)); }
+      function load(){ list = JSON.parse(localStorage.getItem(stateKey) || '[]'); }
+      function render(){
+        const rows = list.map((c, idx)=>{
+          const tr = ce('tr');
+          tr.className = (c.age>=18 && c.age<=35) ? 'age-18-35' : 'age-other';
+          tr.innerHTML = `<td>${c.id}</td><td>${c.name}</td><td>${c.phone}</td><td>${c.email}</td><td>${c.age}</td>`;
+          const delBtn = ce('button',{className:'btn', textContent:'Delete'});
+          delBtn.addEventListener('click',()=>{
+            if(confirm('Delete this customer?')){ list.splice(idx,1); save(); render(); }
+          });
+          const td = ce('td'); td.append(delBtn); tr.append(td); return tr;
+        });
+        const newBody = ce('tbody'); rows.forEach(r=>newBody.append(r));
+        tableWrap.querySelector('tbody')?.replaceWith(newBody);
+      }
+
+      form.addEventListener('submit',(e)=>{
+        e.preventDefault();
+        const f = new FormData(form);
+        const c = Object.fromEntries(f.entries());
+        c.age = Number(c.age);
+        list.push(c); save(); render(); form.reset();
+      });
+      form.querySelector('#resetList').addEventListener('click', ()=>{
+        if(confirm('Clear all customers?')){ list = []; save(); render(); }
+      });
+
+      load(); render();
+      root.append(form, tableWrap);
+    }
+
+    function renderStyle(){
+      setActive('style');
+      const root = qs('#content'); root.innerHTML = '';
+      const theory = ce('div', {className:'card'});
+      theory.innerHTML = `
+        <h2>Style – Inline / Internal / External</h2>
+        <ol>
+          <li><strong>Inline</strong>: thuộc tính <code>style="..."</code> đặt trực tiếp trên phần tử.</li>
+          <li><strong>Internal</strong>: quy tắc trong thẻ <code>&lt;style&gt;</code> nội bộ của trang.</li>
+          <li><strong>External</strong>: file <code>.css</code> tách riêng, liên kết bằng <code>&lt;link rel="stylesheet" href="..."&gt;</code>.</li>
+        </ol>
+      `;
+
+      // Internal style example
+      const internalStyle = document.createElement('style');
+      internalStyle.textContent = `.internal-demo{ color:#0b5; font-weight:700 }`;
+      document.head.appendChild(internalStyle);
+
+      // External style example via Blob URL (acts like a file)
+      const cssText = `.external-demo{ font-style:italic; border:1px dashed #999; padding:6px; }`;
+      const blob = new Blob([cssText], {type:'text/css'});
+      const link = document.createElement('link');
+      link.rel = 'stylesheet'; link.href = URL.createObjectURL(blob);
+      document.head.appendChild(link);
+
+      const demo = ce('div', {className:'grid-3'});
+      demo.innerHTML = `
+        <div class="card" style="background:#eef6ff">This is <strong>Inline</strong> style (nền đặt trực tiếp bằng attribute).</div>
+        <div class="card internal-demo">This is <strong>Internal</strong> style (class .internal-demo từ &lt;style&gt;).</div>
+        <div class="card external-demo">This is <strong>External</strong> style (CSS nạp qua &lt;link&gt;).</div>
+      `;
+      root.append(theory, demo);
+    }
+
+    async function renderWeather(){
+      setActive('weather');
+      const root = qs('#content');
+      root.innerHTML = '<div class="muted">Đang tải thời tiết…</div>';
+      const cities = [
+        { name:'Hà Nội', lat:21.0285, lon:105.8542 },
+        { name:'TP.HCM', lat:10.8231, lon:106.6297 },
+        { name:'Đà Nẵng', lat:16.0544, lon:108.2022 },
+        { name:'Huế', lat:16.4637, lon:107.5909 },
+        { name:'Hải Phòng', lat:20.8449, lon:106.6881 },
+      ];
+      try {
+        const qs = cities.map(c=>
+          `https://api.open-meteo.com/v1/forecast?latitude=${c.lat}&longitude=${c.lon}&daily=temperature_2m_max,temperature_2m_min&timezone=Asia%2FHo_Chi_Minh&forecast_days=1`
+        );
+        const data = await Promise.all(qs.map(u=>fetchWithFallback(u).then(r=>r.json())));
+        const rows = data.map((d,i)=>{
+          const lo = d.daily.temperature_2m_min[0];
+          const hi = d.daily.temperature_2m_max[0];
+          return [cities[i].name, `${lo.toFixed(1)} °C`, `${hi.toFixed(1)} °C`];
+        });
+        root.innerHTML = '<h2>Weather – Nhiệt độ thấp/cao (hôm nay)</h2>';
+        root.append(renderTable(['City/Province','Low','High'], rows));
+      } catch(e){
+        root.innerHTML = `<div class="card" style="border-color:#fecaca;background:#fff1f2">Lỗi tải thời tiết: ${e.message}</div>`;
+      }
+    }
+
+    async function renderRSS(){
+      setActive('rss');
+      const root = qs('#content');
+      root.innerHTML = '<div class="muted">Đang tải VnExpress RSS…</div>';
+      const url = 'https://vnexpress.net/rss/tin-moi-nhat.rss';
+      try{
+        const res = await fetchWithFallback(url);
+        const xmlText = await res.text();
+        const doc = new DOMParser().parseFromString(xmlText, 'text/xml');
+        const items = Array.from(doc.querySelectorAll('item')).slice(0, 10);
+        root.innerHTML = '<h2>VnExpress – Tin mới nhất (RSS)</h2>';
+        const list = ce('div', {className:'stack'});
+        items.forEach(it=>{
+          const a = ce('a', {href: it.querySelector('link')?.textContent ?? '#', target:'_blank'});
+          a.textContent = it.querySelector('title')?.textContent ?? 'Untitled';
+          const p = ce('div'); p.append(a);
+          const d = it.querySelector('pubDate')?.textContent ?? '';
+          if(d) p.append(ce('div',{className:'muted', textContent:d}));
+          const card = ce('div',{className:'card'}); card.append(p); list.append(card);
+        });
+        root.append(list);
+      } catch(e){
+        root.innerHTML = `<div class="card" style="border-color:#fecaca;background:#fff1f2">Lỗi tải RSS: ${e.message}</div>`;
+      }
+    }
+
+    async function renderStocks(){
+      setActive('stocks');
+      const root = qs('#content');
+      root.innerHTML = '<div class="muted">Đang tải dữ liệu cổ phiếu…</div>';
+      const api = 'https://gadgets.dantri.com.vn/api/finance/stocks';
+      try{
+        const res = await fetchWithFallback(api);
+        const data = await res.json();
+        const rows = (Array.isArray(data)?data:[])
+          .map(x=>[x.code || x.name || x.s || '', Number(x.price ?? x.last ?? 0).toLocaleString('en-US'), x.sourceUpdatedAt || x.t || '' ])
+          .filter(r=>r[0])
+          .sort((a,b)=>a[0].localeCompare(b[0]));
+        root.innerHTML = '<h2>Stocks – Code | Price | sourceUpdatedAt</h2>';
+        root.append(renderTable(['Code','Price','sourceUpdatedAt'], rows));
+      } catch(e){
+        root.innerHTML = `<div class="card" style="border-color:#fecaca;background:#fff1f2">Lỗi tải Stocks API: ${e.message}</div>`;
+      }
+    }
+
+    // ====== Router ======
+    const routes = { about: renderAbout, books: renderBooks, customers: renderCustomers, style: renderStyle, weather: renderWeather, rss: renderRSS, stocks: renderStocks };
+    qs('#menu').addEventListener('click', (e)=>{
+      const page = e.target.closest('button')?.dataset.page; if(!page) return; routes[page]?.();
+    });
+
+    // ====== Footer clock (Q10) ======
+    qs('#studentName').textContent = STUDENT.name;
+    function tick(){ qs('#now').textContent = new Date().toLocaleString(); }
+    setInterval(tick, 1000); tick();
+
+    // ====== Boot ======
+    renderAbout(); // default page (Q2)
+  </script>
+</body>
+</html>

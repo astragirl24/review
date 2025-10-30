@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Kiwi Co – Web UI Exam (A–E)</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="container">
+    <!-- A: Header / Nav -->
+    <header class="header">
+      <div class="brand">
+        <span class="logo">🟢</span>
+        <span>Kiwi Co.</span>
+      </div>
+      <nav class="nav" id="menu" aria-label="Main Navigation">
+        <ul class="nav-list">
+          <li><button class="nav-link" data-page="about">About me</button></li>
+
+          <!-- Parent has NO data-page; use data-toggle -->
+          <li class="has-sub">
+            <button class="nav-link" data-toggle="submenu" aria-expanded="false">Form &amp; JavaScript</button>
+            <ul class="submenu" role="menu">
+              <li><button class="nav-link" data-page="books" role="menuitem">Books (XML)</button></li>
+              <li><button class="nav-link" data-page="customers" role="menuitem">Customers</button></li>
+            </ul>
+          </li>
+
+          <li><button class="nav-link" data-page="style">Style</button></li>
+
+          <li class="has-sub">
+            <button class="nav-link" data-toggle="submenu" aria-expanded="false">API &amp; External</button>
+            <ul class="submenu" role="menu">
+              <li><button class="nav-link" data-page="weather" role="menuitem">Weather API</button></li>
+              <li><button class="nav-link" data-page="rss" role="menuitem">RSS</button></li>
+              <li><button class="nav-link" data-page="stocks" role="menuitem">Stocks (AJAX)</button></li>
+            </ul>
+          </li>
+        </ul>
+      </nav>
+    </header>
+
+    <!-- B: Left aside (decor) -->
+    <aside class="aside-left">
+      <div class="side-card">
+        <div class="side-title">Kiwi Space</div>
+        <div class="side-sub">UI • XML • API</div>
+      </div>
+    </aside>
+
+    <!-- C: Main dynamic area -->
+    <main id="content" aria-live="polite"></main>
+
+    <!-- D: Right aside (Q9) -->
+    <aside class="aside-right">
+      <div class="marquee-wrap">
+        <marquee direction="down" scrollamount="3">
+          I declare that all of these solutions are my own and not copied from anyone in this class.
+        </marquee>
+      </div>
+    </aside>
+
+    <!-- E: Footer (Q10) -->
+    <footer class="footer">
+      <div id="designedBy">Designed by <strong id="studentName"></strong>, today is <span id="now"></span></div>
+      <div class="badge">A–E Layout</div>
+    </footer>
+  </div>
+
+  <script src="web.js"></script>
+</body>
+</html

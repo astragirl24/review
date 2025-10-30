@@ -1,0 +1,136 @@
+:root{
+  --bg:#0f1220; --panel:#11152b; --muted:#a4acc4; --text:#e9ecf8;
+  --brand1:#7c3aed; --brand2:#06b6d4; --accent:#18c964;
+  --radius:16px; --gap:14px; --shadow:0 8px 32px rgba(10,10,30,.25);
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0; font-family:Inter,ui-sans-serif,system-ui,Segoe UI,Roboto,Helvetica,Arial;
+  background: radial-gradient(1200px 600px at 10% -10%, rgba(124,58,237,.25), transparent 40%),
+              radial-gradient(1000px 600px at 120% 0%, rgba(6,182,212,.18), transparent 40%),
+              var(--bg);
+  color:var(--text);
+}
+.container{
+  min-height:100vh; display:grid; gap:var(--gap); padding:var(--gap);
+  grid-template-columns:260px 1fr 300px; grid-template-rows:auto 1fr auto;
+  grid-template-areas:"A A A" "B C D" "E E E";
+}
+
+/* Header/Nav */
+.header{
+  grid-area:A; position:sticky; top:0; z-index:10;
+  background: linear-gradient(135deg, rgba(124,58,237,.55), rgba(6,182,212,.45));
+  border:1px solid rgba(255,255,255,.14); border-radius:var(--radius);
+  padding:10px 14px; box-shadow:var(--shadow); display:flex; align-items:center; justify-content:space-between; backdrop-filter:blur(6px);
+}
+.brand{display:flex; align-items:center; gap:8px; font-weight:800; letter-spacing:.3px}
+.logo{display:inline-grid; place-items:center; width:28px; height:28px; background:#10b981; border-radius:8px}
+
+.nav-list{list-style:none; display:flex; gap:10px; margin:0; padding:0}
+.nav-link{
+  appearance:none; border:1px solid rgba(255,255,255,.12); background: rgba(0,0,0,.15);
+  color:var(--text); padding:8px 12px; font-size:14px; border-radius:12px; cursor:pointer;
+  transition:.15s transform, .15s background, .15s border-color;
+}
+.nav-link:hover{ transform:translateY(-1px); background:rgba(0,0,0,.22) }
+.nav-link.active{ background:#0b0f22; border-color:rgba(255,255,255,.28) }
+
+.has-sub{ position:relative }
+.has-sub > .nav-link::after{
+  content:"▾"; margin-left:8px; font-size:12px; opacity:.9; transition:transform .15s ease;
+}
+.has-sub:hover > .nav-link::after,
+.has-sub.open > .nav-link::after{ transform:rotate(180deg) }
+
+.submenu{
+  position:absolute; display:none; top:100%; left:0; min-width:260px; z-index:50;
+  background:rgba(10,12,28,.95); border:1px solid rgba(255,255,255,.12);
+  border-radius:14px; padding:8px; box-shadow:var(--shadow);
+}
+.has-sub:hover > .submenu,
+.has-sub.open  > .submenu{ display:block }
+.submenu li{ list-style:none }
+.submenu .nav-link{ width:100%; text-align:left; display:block; background:transparent }
+
+/* Panels */
+.aside-left{ grid-area:B }
+.aside-right{ grid-area:D }
+.side-card{
+  background: linear-gradient(135deg, rgba(124,58,237,.28), rgba(6,182,212,.25));
+  border:1px solid rgba(255,255,255,.1); border-radius:var(--radius); padding:14px; box-shadow:var(--shadow);
+}
+.side-title{ font-weight:800; font-size:18px }
+.side-sub{ color:var(--muted) }
+
+.marquee-wrap{
+  background: rgba(255,255,255,.03); border:1px dashed rgba(255,255,255,.2);
+  border-radius:var(--radius); padding:10px; height:460px; box-shadow:var(--shadow);
+}
+
+/* Main */
+main{
+  grid-area:C; background: rgba(255,255,255,.03);
+  border:1px solid rgba(255,255,255,.12); border-radius:var(--radius);
+  padding:18px; box-shadow:var(--shadow); backdrop-filter: blur(4px);
+}
+.h2{font-size:20px; font-weight:800; margin:0 0 10px}
+.muted{color:var(--muted)}
+.card{ background:rgba(9,12,26,.8); border:1px solid rgba(255,255,255,.08); border-radius:16px; padding:14px; box-shadow:var(--shadow) }
+.grid-2{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px}
+.grid-3{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px}
+.stack{display:grid; gap:12px}
+
+/* Tables */
+.table{ width:100%; border-collapse:collapse; overflow:hidden; border-radius:14px }
+.table thead tr{ background: linear-gradient(90deg, rgba(124,58,237,.6), rgba(6,182,212,.6)) }
+.table th,.table td{ padding:10px 12px; border-bottom:1px solid rgba(255,255,255,.08); text-align:left; font-size:14px }
+.table tbody tr:hover{ background: rgba(255,255,255,.04) }
+
+/* Age rules */
+.age-18-35{ background: rgba(250,204,21,.2) }
+.age-other{  background: rgba(251,146,60,.22) }
+
+/* Inputs/Buttons */
+.inp,.sel{
+  width:100%; border:1px solid rgba(255,255,255,.14); background:rgba(0,0,0,.2);
+  color:var(--text); padding:10px 12px; border-radius:12px; outline:none;
+}
+.inp:focus{ border-color:rgba(6,182,212,.7) }
+.btn{
+  appearance:none; border:1px solid rgba(255,255,255,.16); color:var(--text);
+  background: linear-gradient(135deg, rgba(124,58,237,.45), rgba(6,182,212,.45));
+  padding:8px 12px; border-radius:12px; cursor:pointer; transition:.15s transform;
+}
+.btn:hover{ transform:translateY(-1px) }
+.badge{ display:inline-block; font-size:12px; padding:4px 8px; border-radius:999px; background:rgba(6,182,212,.2); border:1px solid rgba(6,182,212,.4) }
+
+/* RSS cards */
+.rss-grid{ display:grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap:14px }
+.rss-card{ background:rgba(9,12,26,.8); border:1px solid rgba(255,255,255,.08); border-radius:16px; overflow:hidden; box-shadow:var(--shadow); display:flex; flex-direction:column }
+.rss-thumb{ aspect-ratio:16/9; width:100%; object-fit:cover; background:#0b0f22 }
+.rss-body{ padding:12px; display:flex; flex-direction:column; gap:6px }
+.rss-title{ font-weight:700; line-height:1.2 }
+.rss-meta{ color:var(--muted); font-size:12px }
+.rss-link{ margin-top:auto }
+.rss-link a{ color:#93c5fd; text-decoration:none }
+.rss-link a:hover{ text-decoration:underline }
+
+/* Footer */
+.footer{
+  grid-area:E; background:rgba(255,255,255,.04); border:1px solid rgba(255,255,255,.12);
+  border-radius:var(--radius); padding:10px 14px; display:flex; justify-content:space-between; align-items:center;
+}
+
+/* Avatar */
+.avatar{ width:100px; height:100px; border-radius:50%; object-fit:cover; border:3px solid rgba(255,255,255,.18) }
+
+/* Responsive */
+@media (max-width:1200px){
+  .container{ grid-template-columns:1fr; grid-template-areas:"A" "C" "B" "D" "E" }
+  .rss-grid{ grid-template-columns: repeat(2, minmax(0,1fr)) }
+}
+@media (max-width:720px){
+  .rss-grid{ grid-template-columns:1fr }
+}
